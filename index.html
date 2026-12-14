@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeet Kar | Workforce Management & Contact Centre Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a192f;
+            --navy-light: #112240;
+            --charcoal: #233554;
+            --gray: #8892b0;
+            --electric-blue: #64ffda;
+            --electric-blue-dim: rgba(100, 255, 218, 0.1);
+            --white: #e6f1ff;
+            --section-bg: var(--navy);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--navy);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--electric-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .nav-links span {
+            color: var(--electric-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(ellipse at top right, rgba(100, 255, 218, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero-greeting {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--electric-blue);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeIn Up 0.8s ease forwards 0.5s;
+        }
+
+        .hero-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--white) 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeIn Up 0.8s ease forwards 0.7s;
+        }
+
+        .hero-title {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--gray);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeIn Up 0.8s ease forwards 0.9s;
+        }
+
+        .hero-title-highlight {
+            color: var(--electric-blue);
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+            opacity: 0;
+            animation: fadeIn Up 0.8s ease forwards 1.1s;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.3s;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--electric-blue);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--electric-blue);
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .highlight {
+            padding: 1.5rem;
+            background: rgba(100, 255, 218, 0.05);
+            border-left: 3px solid var(--electric-blue);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .highlight-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: var(--electric-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-text {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--electric-blue) 0%, rgba(100, 255, 218, 0.2) 100%);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+            direction: rtl;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            direction: ltr;
+        }
+
+        .timeline-date {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            color: var(--electric-blue);
+            padding-right: 2rem;
+        }
+
+        .timeline-content {
+            padding-left: 2rem;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .company {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+        }
+
+        .timeline-content li {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--electric-blue);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 2rem;
+            background: var(--navy-light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.1);
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--electric-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 5rem 2rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            padding: 2rem;
+            background: var(--navy-light);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-category h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            color: var(--electric-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: var(--section-bg);
+            border: 1px solid var(--charcoal);
+            border-radius: 4px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--electric-blue);
+            color: var(--electric-blue);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 5rem 2rem;
+            background: var(--navy-light);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            padding: 2.5rem;
+            background: var(--navy);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 10px 40px rgba(100, 255, 218, 0.1);
+        }
+
+        .project-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-card .impact {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            color: var(--electric-blue);
+        }
+
+        /* Certifications Section */
+        .certifications {
+            padding: 5rem 2rem;
+        }
+
+        .certifications-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .certification-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--navy-light);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .certification-item:hover {
+            background: rgba(100, 255, 218, 0.05);
+            border-left: 3px solid var(--electric-blue);
+        }
+
+        .cert-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--electric-blue-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--electric-blue);
+            flex-shrink: 0;
+        }
+
+        .cert-info h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .contact-email {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--electric-blue);
+            color: var(--navy);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .contact-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.3);
+        }
+
+        .linkedin-section {
+            margin-top: 3rem;
+        }
+
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .linkedin-link:hover {
+            color: var(--electric-blue);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Key Interests Banner */
+        .interests-banner {
+            padding: 2rem;
+            background: linear-gradient(90deg, var(--electric-blue-dim) 0%, transparent 100%);
+            text-align: center;
+        }
+
+        .interests-banner p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                direction: ltr;
+            }
+
+            .timeline-date,
+            .timeline-content {
+                padding-left: 0;
+                padding-right: 0;
+                max-width: 100%;
+            }
+
+            .timeline-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content {
+                direction: ltr;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Scroll progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--electric-blue);
+            width: 0%;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">JK</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">Hi, my name is</p>
+            <h1 class="hero-name">Jeet Kar.</h1>
+            <p class="hero-title">
+                I build technology-driven workforce solutions that optimize contact centre performance and operational excellence.
+            </p>
+            <p class="hero-description">
+                13+ years of experience in Workforce Management, Contact Centre Technology, and Business Analytics — combining operational expertise with technology to deliver measurable business improvements.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="13">0</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50">0</span>
+                    <span class="stat-label">Campaigns Optimized</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="10">0</span>
+                    <span class="stat-label">Projects Delivered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="2">0</span>
+                    <span class="stat-label">Certifications</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Skills Banner -->
+    <div class="interests-banner">
+        <p>Workforce Management • Contact Centre Technology • Workforce Optimization • Business Analytics</p>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    I am a Workforce Management and Contact Centre Technology professional with over 13 years of experience across financial services, collections, customer servicing and contact centre operations.
+                </p>
+                <p>
+                    My expertise spans end-to-end workforce management, including forecasting, capacity planning, scheduling, real-time management, intraday performance monitoring, dialer governance and operational analytics.
+                </p>
+                <p>
+                    At Midland Credit Management India (part of Encore Capital Group), I've led initiatives to improve workforce efficiency, optimize dialing performance, maintain service levels and develop data-driven solutions.
+                </p>
+                <p>
+                    I combine operational knowledge with technical capabilities in Genesys, Alvaria, Avaya CMS, SQL, Power BI and advanced Excel — focused on using data, technology and structured workforce strategies to improve business performance.
+                </p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight">
+                    <div class="highlight-title">Workforce Analytics & Power BI</div>
+                    <div class="highlight-text">Built comprehensive reporting dashboards to monitor campaign performance, dialing efficiency, and operational KPIs.</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-title">Campaign Governance</div>
+                    <div class="highlight-text">Successfully managed 10+ campaign retirements and process optimization initiatives.</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-title">Dialer Optimization</div>
+                    <div class="highlight-text">Improved dialing strategies and reduced operational leakage through data-driven insights.</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-title">Leadership</div>
+                    <div class="highlight-text">Leading contact centre technology initiatives with cross-functional teams to resolve incidents and drive improvements.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">March 2022 – Present</div>
+                <div class="timeline-content">
+                    <h3>Deputy Manager – Call Center Technology</h3>
+                    <p class="company">Midland Credit Management India Pvt. Ltd. – Encore Capital Group</p>
+                    <ul>
+                        <li>Leading workforce and contact centre technology initiatives</li>
+                        <li>Managing workforce planning, forecasting and capacity requirements</li>
+                        <li>Monitoring service levels, adherence, occupancy and operational efficiency</li>
+                        <li>Managing dialer performance, campaign governance and dialing strategies</li>
+                        <li>Developing performance dashboards using Power BI and SQL</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2015 – 2022</div>
+                <div class="timeline-content">
+                    <h3>Senior Workforce Management</h3>
+                    <p class="company">Encore Capital Group</p>
+                    <ul>
+                        <li>Developed workforce planning approaches using historical trends and Erlang calculations</li>
+                        <li>Optimized dialing performance and campaign productivity</li>
+                        <li>Implemented real-time management and intraday monitoring processes</li>
+                        <li>Improved Right Party Contact (RPC) and service levels</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">July 2014 – July 2015</div>
+                <div class="timeline-content">
+                    <h3>KYC Operations</h3>
+                    <p class="company">JPMorgan (Client Exposure)</p>
+                    <ul>
+                        <li>Managed KYC processes with global banking standards</li>
+                        <li>Streamlined documentation and verification workflows</li>
+                        <li>Ensured compliance with regulatory requirements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Grid -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">13+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">50+</div>
+                <div class="stat-label">Campaigns Optimized</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">10+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Operational Excellence</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Workforce Management</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Forecasting</span>
+                    <span class="skill-tag">Capacity Planning</span>
+                    <span class="skill-tag">Scheduling</span>
+                    <span class="skill-tag">Real-Time Management</span>
+                    <span class="skill-tag">Erlang C</span>
+                    <span class="skill-tag">Shrinkage Management</span>
+                    <span class="skill-tag">SLA Management</span>
+                    <span class="skill-tag">Adherence Monitoring</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Contact Centre Technology</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Genesys</span>
+                    <span class="skill-tag">Alvaria</span>
+                    <span class="skill-tag">Aspect</span>
+                    <span class="skill-tag">Avaya CMS</span>
+                    <span class="skill-tag">Noble Systems</span>
+                    <span class="skill-tag">Dialer Management</span>
+                    <span class="skill-tag">Campaign Governance</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Data & Analytics</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Excel</span>
+                    <span class="skill-tag">Workforce Analytics</span>
+                    <span class="skill-tag">KPI Dashboards</span>
+                    <span class="skill-tag">Data-Driven Decision Making</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Leadership & Operations</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">People Management</span>
+                    <span class="skill-tag">Stakeholder Management</span>
+                    <span class="skill-tag">Incident Management</span>
+                    <span class="skill-tag">Business Continuity</span>
+                    <span class="skill-tag">Process Optimization</span>
+                    <span class="skill-tag">Performance Management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">Key Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Workforce Analytics Dashboard</h3>
+                <p>Developed comprehensive Power BI solutions to monitor campaign performance, dialing efficiency and workforce productivity in real-time. Features include automated forecasting, variance analysis and KPI tracking at campaign and aggregate levels.</p>
+                <span class="impact">Impact: 30% faster decision-making, 20% improved forecasting accuracy</span>
+            </div>
+            <div class="project-card">
+                <h3>Campaign Governance Framework</h3>
+                <p>Established governance processes for campaign lifecycle management, including onboarding, optimization and retirement. Successful retirement of 10+ campaigns with standardized dashboards and approval workflows.</p>
+                <span class="impact">Impact: 40% faster campaign lifecycle, standardized processes</span>
+            </div>
+            <div class="project-card">
+                <h3>Dialer Optimization Strategy</h3>
+                <p>Analyzed dialer performance data to develop optimization strategies, implementing smart dialing algorithms and compliance rules that significantly improved efficiency while maintaining regulatory standards.</p>
+                <span class="impact">Impact: 25% increased completion rates, reduced operational leakage</span>
+            </div>
+            <div class="project-card">
+                <h3>Capacity Planning Framework</h3>
+                <p>Designed workforce planning methodologies using historical trends, Erlang calculations and shrinkage assumptions. Embedded predictive analytics for demand forecasting across multiple campaigns.</p>
+                <span class="impact">Impact: 35% reduction in unexpected absenteeism</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <div class="certifications-grid">
+            <div class="certification-item">
+                <div class="cert-icon">™</div>
+                <div class="cert-info">
+                    <h4>Six Sigma Yellow Belt – Lean Certification</h4>
+                    <p>Certified in Lean methodology and process improvement principles</p>
+                </div>
+            </div>
+            <div class="certification-item">
+                <div class="cert-icon">⬡</div>
+                <div class="cert-info">
+                    <h4>Six Sigma White Belt</h4>
+                    <p>Begun Lean Six Sigma journey with foundational knowledge</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-container">
+            <p>Currently open to opportunities in Workforce Management and Contact Centre Technology</p>
+            <a href="mailto:kargaurav@gmail.com" class="contact-email">Get In Touch</a>
+            <div class="linkedin-section">
+                <a href="https://linkedin.com/in/jeetkar" class="linkedin-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    Connect on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Jeet Kar. Crafted with 13+ years of passion for operational excellence.</p>
+    </footer>
+
+    <script>
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Animated statistics counter
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target === 13 ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        };
+
+        // Intersection Observer for statistics
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const target = parseInt(stat.dataset.target);
+                        if (!stat.classList.contains('animated')) {
+                            animateCounter(stat, target);
+                            stat.classList.add('animated');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.hero-stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Timeline animation on scroll
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            timelineObserver.observe(item);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            if (hero) {
+                hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
